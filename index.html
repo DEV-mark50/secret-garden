@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivi's Secret Garden ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink: #f6a6c1;
+  --deep: #c95786;
+  --light: #fff0f6;
+  --text: #914765;
+}
+
+body {
+  font-family: "Trebuchet MS", sans-serif;
+  background: linear-gradient(145deg,#ffe4ef,#fff5fa,#fce4f0);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 65px 18px 35px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: fade .7s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(30px,7vw,48px);
+  color: var(--deep);
+  margin: 12px 0;
+}
+
+h2 {
+  color: var(--deep);
+  margin-bottom: 12px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+.bear {
+  font-size: 100px;
+  animation: bob 2.5s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-13px) rotate(3deg); }
+}
+
+.btn {
+  border: 0;
+  background: linear-gradient(135deg,#ef9cbb,#d96c9b);
+  color: white;
+  padding: 13px 24px;
+  border-radius: 30px;
+  margin: 12px 5px;
+  box-shadow: 0 5px 15px #d96c9b33;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.card {
+  width: min(100%,580px);
+  padding: 26px 21px;
+  margin: 13px auto;
+  border: 1px solid #f8c6d9;
+  border-radius: 25px;
+  background: #ffffffcf;
+  box-shadow: 0 12px 35px #c9578612;
+}
+
+.small {
+  font-size: 13px;
+  opacity: .75;
+}
+
+.top {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.top button {
+  pointer-events: auto;
+}
+
+.nav {
+  background: #ffffffd9;
+  border: 1px solid #f5c6d8;
+  color: var(--deep);
+  border-radius: 20px;
+  padding: 8px 13px;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.choice {
+  background: #ffe5ef;
+  color: #a94d75;
+  border: 1px solid #f5c4d7;
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.answer {
+  min-height: 65px;
+  margin-top: 20px;
+  color: var(--deep);
+  font-weight: bold;
+  line-height: 1.8;
+}
+
+.envelope {
+  font-size: 85px;
+  border: 0;
+  background: none;
+  animation: wiggle 2s infinite;
+}
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(0); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  background: #fff0f5;
+  padding: 22px;
+  border-radius: 17px;
+  line-height: 2;
+  margin-top: 15px;
+  white-space: pre-line;
+}
+
+.heart-grid {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.heart {
+  border: 0;
+  border-radius: 14px;
+  background: #ffe0ed;
+  color: #d15f8d;
+  font-size: 27px;
+  padding: 12px 2px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.photo {
+  background: #fff0f6;
+  border-radius: 16px;
+  padding: 12px;
+  min-height: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.photo span {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 13px;
+  opacity: .7;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  z-index: 20;
+  pointer-events: none;
+  animation: rise 4s linear forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+.final-heart {
+  font-size: 75px;
+  animation: bob 2s infinite;
+}
+
+@media(max-width:400px) {
+  .card { padding: 20px 14px; }
+  .heart-grid { gap: 5px; }
+  .heart { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+  <button class="nav" onclick="go('welcome')">♡ Home</button>
+  <button class="nav" onclick="go('final')">A surprise ✨</button>
+</div>
+
+<!-- SCREEN 1: WELCOME -->
+
+<section class="screen active" id="welcome">
+  <div class="bear">🧸</div>
+  <p>Someone made a little world just for you...</p>
+  <h1>Hey Shivi! ♡</h1>
+  <p>A tiny garden full of love, smiles and little surprises.</p>
+  <button class="btn" onclick="go('garden')">
+    Open your surprise 🌷
+  </button>
+  <footer>Made with love, especially for you.</footer>
+</section>
+
+<!-- SCREEN 2: GARDEN -->
+
+<section class="screen" id="garden">
+  <div class="bear">🐻</div>
+  <h1>Welcome to your garden</h1>
+  <p>Take a little walk through your happiness corner.</p>
+
+  <div class="card">
+    <h2>🌸 A little reminder</h2>
+    <p>You don't have to do everything today.
+    Rest when you need to, take things slowly,
+    and remember that you deserve kindness too.</p>
+  </div>
+
+  <button class="btn" onclick="go('mood')">
+    How are you feeling? 💗
+  </button>
+
+  <button class="btn" onclick="go('letter')">
+    Open a little letter 💌
+  </button>
+
+  <button class="btn" onclick="go('memories')">
+    Visit our memories 📸
+  </button>
+</section>
+
+<!-- SCREEN 3: MOOD -->
+
+<section class="screen" id="mood">
+  <h1>How's my Shivi feeling? 🌷</h1>
+  <p>Choose whichever feels closest. No wrong answers.</p>
+
+  <div class="card">
+    <div class="choices">
+      <button class="choice" onclick="mood('tired')">😴 Tired</button>
+      <button class="choice" onclick="mood('smile')">🥰 Need a smile</button>
+      <button class="choice" onclick="mood('emotional')">🥺 Emotional</button>
+      <button class="choice" onclick="mood('affection')">💕 Need affection</button>
+    </div>
+
+    <div class="answer" id="moodAnswer" aria-live="polite">
+      Your little message will appear here ♡
+    </div>
+  </div>
+
+  <button class="btn" onclick="go('garden')">Back to garden</button>
+</section>
+
+<!-- SCREEN 4: LETTER -->
+
+<section class="screen" id="letter">
+  <div class="bear">💌</div>
+  <h1>A letter for you</h1>
+  <p>There's something inside this envelope.</p>
+
+  <button class="envelope" onclick="openLetter()" aria-label="Open letter">
+    💌
+  </button>
+
+  <div class="card">
+    <div class="letter" id="letterText">
+Hey Shivi! 💗
+
+I wanted to make something a little different for you.
+
+Not because you need a reason to smile, but because I wanted to give you a small surprise.
+
+I know some days aren't the easiest. So please take your time, get comfortable, have something you like and don't put pressure on yourself.
+
+I hope this little corner makes your day a little brighter.
+
+You deserve kindness, patience, happiness and all the little beautiful things.
+
+And whenever you visit this page, remember that someone took the time to make this just for you.
+
+Sending you a thousand virtual hugs and chocolates! 🍫
+
+With lots of love,
+Your favourite person ♡
+    </div>
+  </div>
+
+  <button class="btn" onclick="go('garden')">Back to garden</button>
+</section>
+
+<!-- SCREEN 5: MEMORIES -->
+
+<section class="screen" id="memories">
+  <h1>Our little memories ♡</h1>
+  <p>A few little moments worth keeping close.</p>
+
+  <div class="card">
+    <div class="gallery">
+
+      <div class="photo">
+        <div style="font-size:55px">🌷</div>
+        <span>Our beautiful beginning</span>
+      </div>
+
+      <div class="photo">
+        <div style="font-size:55px">💗</div>
+        <span>Little happy moments</span>
+      </div>
+
+      <div class="photo">
+        <div style="font-size:55px">🧸</div>
+        <span>Our silly moments</span>
+      </div>
+
+      <div class="photo">
+        <div style="font-size:55px">✨</div>
+        <span>More memories ahead</span>
+      </div>
+
+    </div>
+
+    <p class="small" style="margin-top:15px">
+      Replace these cute placeholders with your favourite pictures together.
+    </p>
+  </div>
+
+  <button class="btn" onclick="go('reasons')">
+    One more thing 💕
+  </button>
+</section>
+
+<!-- SCREEN 6: TEN HEARTS -->
+
+<section class="screen" id="reasons">
+  <h1>Ten little hearts for you</h1>
+  <p>Every heart has a little appreciation inside.</p>
+
+  <div class="card">
+    <div class="heart-grid" id="heartGrid"></div>
+
+    <div class="answer" id="heartAnswer" aria-live="polite">
+      Choose a heart to reveal its message 💗
+    </div>
+  </div>
+
+  <button class="btn" onclick="go('vending')">
+    Get another surprise 🍬
+  </button>
+</section>
+
+<!-- SCREEN 7: TEDDY SHOP -->
+
+<section class="screen" id="vending">
+  <div class="bear" onclick="surprise()" style="cursor:pointer">🧸</div>
+  <h1>Mr. Teddy's surprise shop</h1>
+  <p>Our little teddy has something for you.</p>
+
+  <div class="card">
+    <h2>🎁 What would you like?</h2>
+
+    <button class="btn" onclick="surprise()">
+      A sweet message 💌
+    </button>
+
+    <button class="btn" onclick="chocolate()">
+      Chocolate 🍫
+    </button>
+
+    <button class="btn" onclick="hug()">
+      A virtual hug 🧸
+    </button>
+
+    <div class="answer" id="surpriseAnswer" aria-live="polite">
+      Teddy is waiting for your choice...
+    </div>
+  </div>
+
+  <button class="btn" onclick="go('final')">
+    Final surprise 🌙
+  </button>
+</section>
+
+<!-- SCREEN 8: FINAL -->
+
+<section class="screen" id="final">
+  <div class="final-heart">💗</div>
+  <h1>One last thing, Shivi...</h1>
+
+  <div class="card">
+    <p>
+      If I could give you one thing today,
+      it would be the ability to see yourself
+      through my eyes.
+    </p>
+
+    <br>
+
+    <p>
+      You would understand how special,
+      wonderful and appreciated you are.
+    </p>
+
+    <br>
+
+    <h2>You're worth every little effort. ♡</h2>
+
+    <div class="bear">🧸🌷</div>
+
+    <button class="btn" onclick="makeHearts(35)">
+      Make it rain hearts! 💕
+    </button>
+
+    <div class="answer" id="finalAnswer"></div>
+  </div>
+
+  <p>Made just for Shivi, with love. ♡</p>
+
+  <button class="btn" onclick="go('welcome')">
+    Experience it again
+  </button>
+</section>
+
+<script>
+
+// SCREEN NAVIGATION
+
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// MOOD SELECTOR
+
+function mood(type) {
+  const messages = {
+    tired: "Then today, rest is your only assignment. No pressure, no rushing. You deserve a peaceful day. 🧸",
+
+    smile: "Breaking news: The world has a very special Shivi in it, and that's already a reason to smile! 💗",
+
+    emotional: "It's okay to have days when everything feels a little overwhelming. Be gentle with yourself. 🌷",
+
+    affection: "Sending you a whole basket of hugs, kisses and imaginary chocolates! 💕"
+  };
+
+  document.getElementById('moodAnswer').innerText = messages[type];
+}
+
+// LOVE LETTER
+
+function openLetter() {
+  const letter = document.getElementById('letterText');
+
+  letter.style.display =
+    letter.style.display === 'block' ? 'none' : 'block';
+}
+
+// TEN LITTLE HEARTS
+
+const messages = [
+  "Your kindness is something worth appreciating. 💗",
+  "Your laugh makes ordinary moments brighter. 🌸",
+  "I love how you express yourself. 🎀",
+  "You deserve to be treated with care. 💌",
+  "Your little efforts matter. 🦋",
+  "You make conversations memorable. 🌷",
+  "You have your own special charm. ✨",
+  "You deserve beautiful days. ☀️",
+  "You are appreciated more than you know. 💕",
+  "Simply because you're Shivi! 🧸"
+];
+
+const grid = document.getElementById('heartGrid');
+
+messages.forEach((message,i) => {
+  const b = document.createElement('button');
+
+  b.className = 'heart';
+  b.textContent = '♡';
+  b.setAttribute('aria-label','Heart ' + (i+1));
+
+  b.onclick = () => {
+    document.getElementById('heartAnswer').textContent = message;
+    b.textContent = '♥';
+  };
+
+  grid.appendChild(b);
+});
+
+// TEDDY SURPRISE SHOP
+
+const sweetMessages = [
+  "You're the main character of this little garden! 🌷",
+  "Teddy says you're absolutely wonderful! 🧸",
+  "Sending a tiny pocket of sunshine your way. ☀️",
+  "You deserve a day full of lovely surprises. 💗",
+  "Your smile deserves a celebration! 🎀",
+  "A little reminder: you are enough. ♡"
+];
+
+function surprise() {
+  const item = sweetMessages[
+    Math.floor(Math.random()*sweetMessages.length)
+  ];
+
+  document.getElementById('surpriseAnswer').textContent = item;
+}
+
+function chocolate() {
+  document.getElementById('surpriseAnswer').textContent =
+    "🍫 Teddy has delivered an imaginary chocolate box! All yours, Shivi!";
+}
+
+function hug() {
+  document.getElementById('surpriseAnswer').textContent =
+    "🧸 A very big virtual hug is travelling your way! Take all the time you need. 💗";
+
+  makeHearts(12);
+}
+
+// FLOATING HEARTS
+
+function makeHearts(amount) {
+  const symbols = ['💗','💕','💖','🌸','✨','🎀'];
+
+  for(let i=0;i<amount;i++) {
+    const el = document.createElement('div');
+
+    el.className = 'floating';
+
+    el.textContent =
+      symbols[Math.floor(Math.random()*symbols.length)];
+
+    el.style.left = Math.random()*100 + 'vw';
+
+    el.style.fontSize =
+      (18+Math.random()*20) + 'px';
+
+    el.style.animationDuration =
+      (3+Math.random()*3) + 's';
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(),6500);
+  }
+
+  document.getElementById('finalAnswer').textContent =
+    "A whole sky full of love for you! 💗";
+}
+
+</script>
+
+</body>
+</html>
